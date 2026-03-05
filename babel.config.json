@@ -1,0 +1,8 @@
+{
+  "presets": [
+    ["@babel/preset-env", {
+      "modules": false,//Эта настройка говорит Babel: "НЕ преобразовывай import/export в CommonJS"
+      "targets": "> 0.25%, not dead"
+    }]
+  ]
+}

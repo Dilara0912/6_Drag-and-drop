@@ -1,0 +1,209 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background-color: #0079bf;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.board {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.column {
+    background-color: #ebecf0;
+    border-radius: 3px;
+    width: 300px;
+    padding: 8px;
+    min-height: 100px;
+}
+
+.column-header {
+    padding: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #172b4d;
+}
+
+.cards-container {
+    min-height: 20px;
+    padding: 4px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 3px;
+    box-shadow: 0 1px 0 rgba(9,30,66,.25);
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    cursor: grab;
+    position: relative;
+    transition: background-color 0.1s;
+    user-select: none;
+    word-wrap: break-word;
+}
+
+.card:active {
+    cursor: grabbing;
+    background-color: #f4f5f7;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transform: rotate(1deg);
+}
+
+.card.dragging {
+    opacity: 0.5;
+    transform: rotate(2deg);
+}
+
+.card.drag-over {
+    border-bottom: 2px solid #5aac44;
+    margin-bottom: 10px;
+}
+
+.delete-card {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 3px;
+    background-color: rgba(0,0,0,0.1);
+    color: #172b4d;
+    font-size: 18px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.delete-card:hover {
+    background-color: rgba(0,0,0,0.2);
+    color: #eb5a46;
+}
+
+.card:hover .delete-card {
+    display: flex;
+}
+
+.add-card-btn {
+    background: transparent;
+    border: none;
+    color: #5e6c84;
+    padding: 8px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.add-card-btn:hover {
+    background-color: rgba(9,30,66,.08);
+    color: #172b4d;
+}
+
+/* Визуальная подсказка при перетаскивании */
+.card-placeholder {
+    background-color: rgba(9,30,66,.05);
+    border: 2px dashed #5aac44;
+    border-radius: 3px;
+    height: 40px;
+    margin-bottom: 8px;
+}
+
+/* Адаптивность */
+@media (max-width: 1000px) {
+    .board {
+        flex-wrap: wrap;
+    }
+    
+    .column {
+        width: 100%;
+    }
+}
+
+/* Стили для формы */
+.card-form {
+    background-color: #fff;
+    border-radius: 3px;
+    padding: 8px;
+    margin-top: 8px;
+    box-shadow: 0 1px 0 rgba(9,30,66,.25);
+}
+
+.card-input {
+    width: 100%;
+    border: none;
+    border-radius: 3px;
+    padding: 8px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.card-input:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px #0079bf;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.submit-btn {
+    background-color: #5aac44;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.submit-btn:hover {
+    background-color: #61bd4f;
+}
+
+.cancel-btn {
+    background-color: transparent;
+    border: none;
+    color: #6b808c;
+    font-size: 18px;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+}
+
+.cancel-btn:hover {
+    background-color: rgba(9,30,66,.08);
+    color: #172b4d;
+}
+
+.card.dragging {
+    opacity: 0.5;
+    transform: rotate(2deg);
+}
+
+.card-placeholder {
+    background-color: rgba(9,30,66,.05);
+    border: 2px dashed #5aac44;
+    border-radius: 3px;
+    height: 40px;
+    margin-bottom: 8px;
+}
